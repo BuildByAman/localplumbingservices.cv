@@ -1,0 +1,19 @@
+---
+permalink: "llms.txt"
+eleventyExcludeFromCollections: true
+---
+# {{ site.BRAND }}
+
+> US plumbing and drain service directory. Call {{ site.PHONE }} to confirm coverage, timing and pricing for your ZIP code.
+
+## Services
+{% for svc in services %}
+- [{{ svc.title | safe }}]({{ site.DOMAIN }}/services/{{ svc.slug }}/)
+{% endfor %}
+
+## Website
+- [Service and location directory]({{ site.DOMAIN }}/llms-full.txt)
+- [All services]({{ site.DOMAIN }}/services/)
+- [About us]({{ site.DOMAIN }}/about/)
+- [Contact]({{ site.DOMAIN }}/contact/)
+- [Sitemap]({{ site.DOMAIN }}/sitemap.xml)

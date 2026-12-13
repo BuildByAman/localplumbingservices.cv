@@ -1,0 +1,156 @@
+---
+layout: layout.njk
+pagination:
+  data: services
+  size: 1
+  alias: service
+permalink: "services/{{ service.slug }}/index.html"
+eleventyComputed:
+  title: "{% if service.slug == 'emergency-drain-cleaning' %}Emergency Plumber Near You | Check Same-Day Availability{% else %}{{ service.seoTitle | safe }}{% endif %}"
+  description: "{{ service.description | safe }}"
+---
+
+{# â”€â”€ JSON-LD Schemas â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ #}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.DOMAIN }}/" },
+    { "@type": "ListItem", "position": 2, "name": "Our Services", "item": "{{ site.DOMAIN }}/services/" },
+    { "@type": "ListItem", "position": 3, "name": {{ service.title | dump | safe }}, "item": "{{ site.DOMAIN }}/services/{{ service.slug }}/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": {{ service.title | dump | safe }},
+  "description": {{ service.description | dump | safe }},
+  "serviceType": {{ service.title | dump | safe }},
+  "provider": { "@id": "{{ site.DOMAIN }}/#organization" },
+  "areaServed": "US",
+  "url": "{{ site.DOMAIN }}/services/{{ service.slug }}/"
+}
+</script>
+
+{# â”€â”€ Breadcrumb â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ #}
+<div class="breadcrumb-bar">
+  <div class="container">
+    <div class="bc-inner" id="svcBreadcrumb">
+      <i class="ph ph-house" style="font-size:13px"></i>
+      <a href="/">Home</a>
+      <span class="bc-sep">&rsaquo;</span>
+      <a href="/services/">Our Services</a>
+      <span class="bc-sep">&rsaquo;</span>
+      <span>{{ service.title }}</span>
+    </div>
+  </div>
+</div>
+
+{# â”€â”€ Banner â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ #}
+<div class="rs-banner">
+  <div class="container">
+    <div class="banner-row">
+      <div class="banner-content-col">
+        <div class="banner-content">
+          <div class="sub-label">
+            <i class="ph ph-shield-check" style="font-size:14px"></i>
+            {{ site.BRAND }} &middot; US service guide
+          </div>
+          <h1 class="title">
+            {{ service.title }}
+          </h1>
+          <p class="description" id="svcBannerDesc">
+            {{ service.description }}
+          </p>
+          <div class="btn-part">
+            <a class="readon orange" href="{{ site.PHONE_HREF }}">
+              <i class="ph ph-phone-call" style="font-size:18px"></i>
+              {% if service.slug == "gas-shut-off-valve-service" %}Planned work only &middot; {% endif %}Call {{ site.PHONE }}
+            </a>
+          </div>
+          <div class="hero-features" style="display:flex;gap:18px;margin-top:24px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,0.85);font-weight:600">
+            <span><i class="ph ph-check-circle" style="color:#38bdf8;margin-right:6px"></i>Local availability</span>
+            <span><i class="ph ph-check-circle" style="color:#38bdf8;margin-right:6px"></i>Cost factors</span>
+            <span><i class="ph ph-check-circle" style="color:#38bdf8;margin-right:6px"></i>Booking checklist</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{# â”€â”€ Content â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ #}
+<div class="rs-choose" style="background:var(--gray-bg)">
+  <div class="container">
+    <div class="choose-grid">
+      <div>
+        <div class="sec-title4">
+          <div class="sub-line"></div>
+          <span class="sub-text">
+            <i class="ph ph-info" style="font-size:13px"></i>
+            Service guide
+          </span>
+          <h2>{{ service.question }}</h2>
+          <p>
+            {{ service.answer }}
+            {% if service.contextLink %}
+              {{ service.contextLink.lead }} <a href="/services/{{ service.contextLink.slug }}/">{{ service.contextLink.label }}</a>.
+            {% endif %}
+            <a href="/services/" id="svcAllLink" style="color:var(--primary);text-decoration:underline">Compare all plumbing services</a>.
+          </p>
+          <p>
+            {% if service.slug == 'emergency-drain-cleaning' %}
+              <strong>How do I find a 24-hour plumber near me?</strong>
+              Call with your ZIP code and ask whether a plumber can arrive today or overnight. A 24-hour answering service alone does not guarantee an immediate visit. Confirm the arrival window and any after-hours charge.
+            {% else %}
+              {{ service.details }}
+            {% endif %}
+            {% if service.nextStep %}
+              {{ service.nextStep.lead }} <a href="/services/{{ service.nextStep.slug }}/">{{ service.nextStep.label }}</a>.
+            {% endif %}
+            {% for other in services %}
+              {% if other.slug == service.related %}
+                See also <a href="/services/{{ other.slug }}/">{{ other.title | lower }}</a>.
+              {% endif %}
+            {% endfor %}
+          </p>
+          <div style="margin:24px 0">
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--text-body)">
+              {% for question in service.questions %}
+              <li style="display:flex;align-items:center;gap:10px"><i class="ph ph-check-circle" style="color:var(--primary);font-size:18px"></i> {{ question }}</li>
+              {% endfor %}
+
+            </ul>
+          </div>
+          <div style="margin-top:26px">
+            <a class="readon orange" href="{{ site.PHONE_HREF }}">
+              <i class="ph ph-phone-call" style="font-size:18px"></i>
+              {% if service.slug == "gas-shut-off-valve-service" %}Scheduled work &middot; {% endif %}Call {{ site.PHONE }}
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="choose-img">
+        <img src="/assets/images/drain-cleaning.webp" alt="" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+</div>
+
+{# â”€â”€ CTA Strip â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ #}
+<div class="cta-strip">
+  <div class="container">
+    <h2>{{ service.cta }}</h2>
+    <p>{{ service.prompt }}</p>
+    <a class="readon orange" href="{{ site.PHONE_HREF }}">
+      <i class="ph ph-phone-call" style="font-size:18px"></i>
+      {{ site.PHONE }} &mdash; Check availability
+    </a>
+  </div>
+</div>
+

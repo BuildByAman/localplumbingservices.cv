@@ -1,0 +1,25 @@
+---
+permalink: "llms-full.txt"
+eleventyExcludeFromCollections: true
+---
+# {{ site.BRAND }}
+
+[Home]({{ site.DOMAIN }}/) | [Contact]({{ site.DOMAIN }}/contact/)
+
+Call {{ site.PHONE }} with your ZIP code and the plumbing issue. Confirm service availability, call-out fees and the estimate before booking.
+
+## Services
+{% for svc in services %}
+### [{{ svc.title | safe }}]({{ site.DOMAIN }}/services/{{ svc.slug }}/)
+{{ svc.description | safe }}
+
+**{{ svc.question | safe }}** {{ svc.answer | safe }}
+
+{{ svc.details | safe }}
+
+{% endfor %}
+## US location pages
+These pages describe service areas. They do not identify physical offices.
+{% for st in states %}
+- [{{ st.name }} ({{ st.abbr }})]({{ site.DOMAIN }}/{{ st.slug }}/)
+{% endfor %}

@@ -1,0 +1,205 @@
+---
+layout: layout.njk
+preloadHero: true
+title: "Local Plumbing Services | Find a Plumber Near You"
+description: "Find a plumber by city or ZIP code. Compare emergency plumbing, drain cleaning, water heater repair and leak detection. Call (877) 377-3515 for availability."
+---
+
+{# ── JSON-LD Schemas ────────────────────────────────────────────────────── #}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ site.BRAND }}",
+  "url": "{{ site.DOMAIN }}/",
+  "publisher": { "@id": "{{ site.DOMAIN }}/#organization" }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {% for svc in featuredServices %}
+    {
+      "@type": "ListItem",
+      "position": {{ loop.index }},
+      "item": {
+        "@type": "Service",
+        "name": {{ svc.title | dump | safe }},
+        "url": "{{ site.DOMAIN }}/services/{{ svc.slug }}/",
+        "description": {{ svc.description | dump | safe }}
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+
+{# ── Service Icon Map ──────────────────────────────────────────────────── #}
+
+{# ── Banner ────────────────────────────────────────────────────────────── #}
+<div class="rs-banner">
+  <div class="container">
+    <div class="banner-row">
+      <div class="banner-content-col">
+        <div class="banner-content">
+          <div class="sub-label">
+            <i class="ph ph-shield-check" style="font-size:14px"></i>
+            {{ site.BRAND }} &middot; US service directory
+          </div>
+          <h1 class="title">
+            Find a <span>plumber near you</span> for repairs and drain cleaning
+          </h1>
+          <p class="description">
+            A sink that drains slowly, a cold shower and a burst pipe call for different kinds of help. Choose a service below or call with your ZIP code to check local availability, timing and fees.
+          </p>
+          <div class="btn-part">
+            <a class="readon orange" href="{{ site.PHONE_HREF }}">
+              <i class="ph ph-phone-call" style="font-size:18px"></i>
+              Call {{ site.PHONE }}
+            </a>
+            <a class="readon outline" href="/services/">
+              <i class="ph ph-wrench" style="font-size:18px"></i>
+              Explore Plumbing Services
+            </a>
+          </div>
+          <div class="hero-features">
+            <span class="hero-feature-pill"><i class="ph ph-check-circle"></i>Emergency requests</span>
+            <span class="hero-feature-pill"><i class="ph ph-check-circle"></i>Plumbing estimates</span>
+            <span class="hero-feature-pill"><i class="ph ph-check-circle"></i>Residential &amp; Commercial</span>
+          </div>
+        </div>
+      </div>
+      <div class="banner-img-box">
+        <img src="/assets/images/hero-plumbing.webp" width="1200" height="675" alt="Plumber working under a kitchen sink" loading="eager" fetchpriority="high" decoding="sync">
+        <div class="banner-badge">
+          <div class="big">US</div>
+          <div class="small">Service Directory</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{# ── Counter ───────────────────────────────────────────────────────────── #}
+<div class="rs-counter">
+  <div class="container">
+    <div class="counter-grid">
+      <div class="counter-list">
+        <div class="counter-text">
+          <div class="counter-icon"><i class="ph ph-wrench" style="font-size:26px;color:#38bdf8"></i></div>
+          <div class="counter-number">
+            <div class="count-row"><span class="rs-count">{{ services.length }}</span></div>
+            <h5 class="title">Service Categories</h5>
+          </div>
+        </div>
+      </div>
+      <div class="counter-list">
+        <div class="counter-text">
+          <div class="counter-icon"><i class="ph ph-timer" style="font-size:26px;color:#38bdf8"></i></div>
+          <div class="counter-number">
+            <div class="count-row"><span class="rs-count">{{ featuredServices.length }}</span></div>
+            <h5 class="title">Featured Services</h5>
+          </div>
+        </div>
+      </div>
+      <div class="counter-list">
+        <div class="counter-text">
+          <div class="counter-icon"><i class="ph ph-star" style="font-size:26px;color:#facc15"></i></div>
+          <div class="counter-number">
+            <div class="count-row"><span class="rs-count">{{ states.length }}</span></div>
+            <h5 class="title">State &amp; DC Listings</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{# ── Services Grid ─────────────────────────────────────────────────────── #}
+<div class="rs-services">
+  <div class="container">
+    <h2>Popular plumbing services</h2>
+    <div class="services-row">
+      {% for svc in featuredServices %}
+      <div class="services-slider">
+        <div class="services-item">
+          <a href="/services/{{ svc.slug }}/" class="card-link" aria-label="View {{ svc.title }}"></a>
+          <div class="services-icon-bar">
+            <div class="svc-icon">
+              <i class="ph {{ svc.icon }}"></i>
+            </div>
+            <strong style="font-size:14px;color:var(--primary);font-weight:700">{{ svc.title }}</strong>
+          </div>
+          <div class="services-content">
+            <h3 class="title">
+              <a href="/services/{{ svc.slug }}/">{{ svc.title }}</a>
+            </h3>
+            <p class="description">
+              {{ svc.description }}
+            </p>
+            <div class="services-btn">
+              <a href="{{ site.PHONE_HREF }}">
+                <span class="btn-text">Ask for an estimate</span>
+                <span class="arrow-icon">
+                  <i class="ph ph-arrow-right" style="font-size:12px"></i>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{# ── States / USA Map ──────────────────────────────────────────────────── #}
+<div class="rs-addon-services">
+  <div class="container">
+    <h2>
+      <i class="ph ph-map-trifold" style="font-size:28px;color:var(--primary);margin-right:8px;vertical-align:middle"></i>
+      Find plumbing services by state and city
+    </h2>
+    <p style="text-align:center; margin-bottom: 2rem; color:var(--text-body); font-size:15.5px">Select a state to browse city listings{% for region in states %}{% if region.abbr == 'DC' %} or go directly to <a href="/district-of-columbia/washington/">Washington, DC</a>{% endif %}{% endfor %}. Call with your ZIP code to check local availability.</p>
+    <div class="interactive-usa-map">
+      {% include "usa-map.njk" %}
+    </div>
+    <div class="addon-row">
+      {% for st in states %}
+      <a href="/{{ st.slug }}/" class="addon-item" style="text-decoration:none">
+        <div class="services-text">
+          <div class="services-title">
+            <i class="ph ph-map-pin" style="font-size:14px;color:var(--primary);flex-shrink:0"></i>
+            <h3>{{ st.name }}</h3>
+          </div>
+          <div class="location-meta">
+            <i class="ph ph-buildings" style="font-size:12px"></i>
+            {{ st.abbr }} &middot; {{ st.cities.length }} {% if st.cities.length == 1 %}location{% else %}locations{% endif %}
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{# ── CTA Strip ─────────────────────────────────────────────────────────── #}
+<div class="cta-strip">
+  <div class="container">
+    <h2>Need an emergency plumber?</h2>
+    <p>For a burst pipe or several drains backing up, check <a href="/services/emergency-drain-cleaning/" style="color:inherit;text-decoration:underline">emergency plumbing options</a>. Ask about same-day availability and after-hours fees for your ZIP code.</p>
+    <a class="readon orange" href="{{ site.PHONE_HREF }}">
+      <i class="ph ph-phone-call" style="font-size:18px"></i>
+      {{ site.PHONE }} &mdash; Check availability
+    </a>
+  </div>
+</div>
+
+<script>
+  // If the user navigates back to the homepage, clear their contextual location
+  localStorage.removeItem('userLoc');
+</script>
+

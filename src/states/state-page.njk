@@ -1,0 +1,361 @@
+---
+layout: layout.njk
+preloadHero: true
+pagination:
+  data: states
+  size: 1
+  alias: state
+permalink: "/{{ state.slug }}/index.html"
+eleventyComputed:
+  title: "Plumbers in {{ state.name }} | Plumbing & Drain Services"
+  description: "Browse {{ state.cities.length }} {% if state.cities.length == 1 %}location{% else %}locations{% endif %} in {{ state.name }} for drain cleaning, water heater repair and emergency plumbing. Check local availability and call-out fees."
+  stateSlug: "{{ state.slug }}"
+---
+
+{# ── Service Icon Map ──────────────────────────────────────────────────── #}
+
+{# ── Schemas ───────────────────────────────────────────────────────────── #}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Plumbing and drain cleaning in {{ state.name }}",
+  "areaServed": "{{ state.name }}, US",
+  "provider": { "@id": "{{ site.DOMAIN }}/#organization" },
+  "url": "{{ site.DOMAIN }}{{ page.url }}"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.DOMAIN }}/" },
+    { "@type": "ListItem", "position": 2, "name": "{{ state.name }}", "item": "{{ site.DOMAIN }}/{{ state.slug }}/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for faq in faqs %}
+    {
+      "@type": "Question",
+      "name": {{ faq.q | dump | safe }},
+      "acceptedAnswer": { "@type": "Answer", "text": {{ faq.a | dump | safe }} }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+
+{# ── Breadcrumb ────────────────────────────────────────────────────────── #}
+<div class="breadcrumb-bar">
+  <div class="container">
+    <div class="bc-inner">
+      <i class="ph ph-house" style="font-size:13px"></i>
+      <a href="/">Home</a>
+      <span class="bc-sep">&rsaquo;</span>
+      <span>{{ state.name }}</span>
+    </div>
+  </div>
+</div>
+
+{# ── Banner ────────────────────────────────────────────────────────────── #}
+<div class="rs-banner">
+  <div class="container">
+    <div class="banner-row">
+      <div class="banner-content-col">
+        <div class="banner-content">
+          <div class="sub-label">
+            <i class="ph ph-shield-check" style="font-size:14px"></i>
+            {{ state.name }} · {{ site.BRAND }}
+          </div>
+          <h1 class="title">
+            <span>Plumbing &amp; Drain Cleaning</span> in {{ state.name }}
+          </h1>
+          <p class="description">
+            Looking for a plumber in {{ state.name }}? Choose your city below or call
+            <a href="{{ site.PHONE_HREF }}" style="color:#38bdf8;text-decoration:none;font-weight:700">{{ site.PHONE }}</a> with your ZIP code to check availability for <a href="/services/emergency-drain-cleaning/" style="color:#38bdf8;text-decoration:none;font-weight:600">emergency plumbing</a>,
+            <a href="/services/leak-detection-water-line-repair/" style="color:#38bdf8;text-decoration:none;font-weight:600">water line repair</a>, <a href="/services/hydro-jetting-services/" style="color:#38bdf8;text-decoration:none;font-weight:600">hydro jetting</a>, and <a href="/services/sewer-line-cleaning-repair/" style="color:#38bdf8;text-decoration:none;font-weight:600">sewer line repair</a>.
+          </p>
+          <div class="btn-part">
+            <a class="readon orange" href="{{ site.PHONE_HREF }}">
+              <i class="ph ph-phone-call" style="font-size:18px"></i>
+              Call {{ site.PHONE }}
+            </a>
+            <a class="readon outline" href="/services/">
+              <i class="ph ph-wrench" style="font-size:18px"></i>
+              Explore Services
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="banner-img-box">
+        <img src="/assets/images/hero-plumbing.webp" width="1200" height="675" alt="Plumber working under a kitchen sink" loading="eager" fetchpriority="high" decoding="sync">
+        <div class="banner-badge">
+          <div class="big">US</div>
+          <div class="small">Plumbing Guide</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{# ── Services Grid ─────────────────────────────────────────────────────── #}
+<div class="rs-services">
+  <div class="container">
+    <h2>Common plumbing services in {{ state.name }}</h2>
+    <div class="services-row">
+      {% for svc in featuredServices %}
+      <div class="services-slider">
+        <div class="services-item">
+          <a href="/services/{{ svc.slug }}/" class="card-link" aria-label="{{ svc.title }} in {{ state.name }}"></a>
+          <div class="services-icon-bar">
+            <div class="svc-icon">
+              <i class="ph {{ svc.icon }}"></i>
+            </div>
+            <strong style="font-size:14px;color:var(--primary);font-weight:700">{{ svc.title }}</strong>
+          </div>
+          <div class="services-content">
+            <h3 class="title">
+              <a href="/services/{{ svc.slug }}/">{{ svc.title }}</a>
+            </h3>
+            <p class="description">
+              {{ svc.description }}
+              
+            </p>
+            <div class="services-btn">
+              <a href="{{ site.PHONE_HREF }}">
+                <span class="btn-text">Ask for an estimate</span>
+                <span class="arrow-icon">
+                  <i class="ph ph-arrow-right" style="font-size:12px"></i>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{# ── Counter ───────────────────────────────────────────────────────────── #}
+<div class="rs-counter">
+  <div class="container">
+    <div class="counter-grid">
+      <div class="counter-list">
+        <div class="counter-text">
+          <div class="counter-icon">
+            <i class="ph ph-wrench" style="font-size:26px;color:#38bdf8"></i>
+          </div>
+          <div class="counter-number">
+            <div class="count-row"><span class="rs-count">{{ services.length }}</span></div>
+            <h5 class="title">Service Categories</h5>
+          </div>
+        </div>
+      </div>
+      <div class="counter-list">
+        <div class="counter-text">
+          <div class="counter-icon">
+            <i class="ph ph-timer" style="font-size:26px;color:#38bdf8"></i>
+          </div>
+          <div class="counter-number">
+            <div class="count-row"><span class="rs-count">{{ featuredServices.length }}</span></div>
+            <h5 class="title">Featured Services</h5>
+          </div>
+        </div>
+      </div>
+      <div class="counter-list">
+        <div class="counter-text">
+          <div class="counter-icon">
+            <i class="ph ph-chat-circle" style="font-size:26px;color:#facc15"></i>
+          </div>
+          <div class="counter-number">
+            <div class="count-row"><span class="rs-count">{{ faqs.length }}</span></div>
+            <h5 class="title">Common Questions</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{# ── Who We Are ────────────────────────────────────────────────────────── #}
+<div class="rs-choose">
+  <div class="container">
+    <div class="choose-grid">
+      <div class="choose-img">
+        <img src="/assets/images/drain-cleaning.webp" alt="" loading="lazy" decoding="async">
+      </div>
+      <div>
+        <div class="sec-title4">
+          <div class="sub-line"></div>
+          <span class="sub-text">
+            <i class="ph ph-info" style="font-size:13px"></i>
+            Choosing a service
+          </span>
+          <h2>How to request plumbing service in {{ state.name }}</h2>
+          
+          <p>
+            Choose your city to check local plumbing options. If the postal address differs from the town name, give the ZIP code and street address when requesting a visit.
+
+          </p>
+          <p>
+            For a slow drain, compare <a href="/services/drain-cleaning-services/">drain cleaning options</a>. For a burst pipe or sewer backup, ask about <a href="/services/emergency-drain-cleaning/">emergency plumbing</a>, the earliest arrival time and any after-hours fee.
+            
+          </p>
+
+          <p>
+            Comparing bids in {{ state.name }}? Check that each covers the same parts, labor, permits and cleanup.
+          </p>
+        </div>
+        <div class="about-mini">
+          <div class="mini-card">
+            <h4><i class="ph ph-house-line" style="font-size:16px"></i> Residential</h4>
+            <p>Compare <a href="/services/water-heater-repair/">water heater repairs</a> with a new installation.</p>
+          </div>
+          <div class="mini-card">
+            <h4><i class="ph ph-buildings" style="font-size:16px"></i> Commercial</h4>
+            <p>Plan <a href="/services/commercial-plumbing/">commercial plumbing work</a> around business hours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{# ── Why Choose Us ─────────────────────────────────────────────────────── #}
+<div class="rs-choose" style="background:var(--gray-bg)">
+  <div class="container">
+    <div class="choose-grid">
+      <div>
+        <div class="sec-title4">
+          <div class="sub-line"></div>
+          <span class="sub-text">
+            <i class="ph ph-shield-check" style="font-size:13px"></i>
+            Pricing and scheduling
+          </span>
+          <h2>What does a plumber cost in {{ state.name }}?</h2>
+          <p>A service call may cover travel and diagnosis only. Ask whether that fee counts toward the repair. For a blocked drain, confirm whether the quote covers one fixture or the main line.</p>
+          <p>For larger jobs, request separate prices for materials, labor, permits and restoration. Ask what could change the estimate once the pipe is accessible.</p>
+        </div>
+
+        <div style="margin-top:26px">
+          <a class="readon orange" href="{{ site.PHONE_HREF }}">
+            <i class="ph ph-phone-call" style="font-size:18px"></i>
+            {{ site.PHONE }}
+          </a>
+        </div>
+      </div>
+      <div class="choose-img">
+        <img src="/assets/images/drain-cleaning.webp" alt="" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+</div>
+
+{# ── FAQ ───────────────────────────────────────────────────────────────── #}
+<div class="rs-faq">
+  <div class="container">
+    <h2 class="faq-inner-title">
+      <i class="ph ph-chat-circle-dots" style="font-size:26px;color:var(--primary);margin-right:8px;vertical-align:middle"></i>
+      Plumbing questions in {{ state.name }}
+    </h2>
+    <div class="faq-grid">
+      <div class="faq-img">
+        <img src="/assets/images/drain-cleaning.webp" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="accordion" itemscope itemtype="https://schema.org/FAQPage">
+        {% for faq in faqs %}
+        <div class="acc-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <button class="acc-question" itemprop="name" aria-expanded="{{ 'true' if loop.first else 'false' }}">
+            {{ faq.q }}
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p itemprop="text">{{ faq.a }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{# ── Testimonials ──────────────────────────────────────────────────────── #}
+<div class="rs-testimonial">
+  <div class="container">
+    <div class="sec-inner-title">
+      <span class="sub-text">
+        <i class="ph ph-chat-circle" style="font-size:13px"></i>
+        Sample calls
+      </span>
+      <h2>What to say when you call a plumber</h2>
+    </div>
+    <div class="testi-grid">
+      {% for t in callExamples %}
+      <div class="testi-item">
+        <div class="testi-stars">{{ t.topic }}</div>
+        <p>&ldquo;{{ t.request }}&rdquo;</p>
+        <div class="testi-author">
+          <i class="ph ph-user-circle" style="font-size:14px;margin-right:4px"></i>
+          {{ t.category }}
+        </div>
+        <div class="testi-loc">{{ state.name }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{# ── Cities Grid ───────────────────────────────────────────────────────── #}
+<div class="nearby-section" style="background:#fff;padding:60px 0;">
+  <div class="container">
+    <h2>
+      <i class="ph ph-map-trifold" style="font-size:26px;color:var(--primary);margin-right:8px;vertical-align:middle"></i>
+      Find a plumber by city in {{ state.name }}
+    </h2>
+    <div class="addon-row">
+      {% for city in state.cities %}
+      <a href="/{{ state.slug }}/{{ city.slug }}/" class="addon-item" style="text-decoration:none">
+        <div class="services-text">
+          <div class="services-title">
+            <i class="ph ph-map-pin" style="font-size:14px;color:var(--primary);flex-shrink:0"></i>
+            <h3>{{ city.name }}</h3>
+          </div>
+          {% if city.zip or city.county %}
+          <div class="location-meta">
+            {% if city.zip %}<span>{{ city.zip }}</span>{% endif %}
+            {% if city.county %}<span class="county"> &bull; {{ city.county }} Co.</span>{% endif %}
+          </div>
+          {% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{# ── CTA ───────────────────────────────────────────────────────────────── #}
+<div class="cta-strip">
+  <div class="container">
+    <h2>Need a plumber in {{ state.name }}?</h2>
+    <p>Call with your ZIP code and a description of the problem to check appointment times and fees.</p>
+    <a class="readon orange" href="{{ site.PHONE_HREF }}" style="display: inline-flex; justify-content: center; align-items: center; gap: 8px; max-width: 100%; width: 100%; padding: 16px 20px; text-align: center; white-space: normal; font-size: 16px; box-sizing: border-box;">
+      <i class="ph ph-phone-call" style="font-size:22px"></i>
+      {{ site.PHONE }} &mdash; Check availability
+    </a>
+  </div>
+</div>
+
+<script>
+  localStorage.setItem('userLoc', JSON.stringify({
+    stateName: "{{ state.name }}",
+    stateAbbr: "{{ state.abbr }}",
+    stateSlug: "{{ state.slug }}"
+  }));
+</script>

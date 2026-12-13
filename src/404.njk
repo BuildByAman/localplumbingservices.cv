@@ -1,0 +1,31 @@
+﻿---
+layout: layout.njk
+title: "Page Not Found | Local Plumbing Services"
+description: "This page is unavailable. Return to Local Plumbing Services to browse plumbing repairs, drain cleaning and installation options."
+permalink: "404.html"
+eleventyExcludeFromCollections: true
+---
+<div style="min-height:75vh;display:flex;align-items:center;justify-content:center;background:var(--gray-bg);padding:60px 20px;text-align:center">
+  <div style="max-width:600px">
+    <div style="font-size:120px;font-weight:900;color:var(--primary);line-height:1;margin-bottom:20px;text-shadow:4px 4px 0 rgba(2,132,199,0.1)">
+      404
+    </div>
+    <h1 style="font-size:32px;font-weight:800;color:var(--text-dark);margin-bottom:16px">
+      We could not find this page
+    </h1>
+    <p style="font-size:16px;color:var(--text-body);margin-bottom:32px;line-height:1.6">
+      Return home to browse plumbing services by city or call to ask about availability in your ZIP code.
+    </p>
+    
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a class="readon orange" href="{{ site.PHONE_HREF }}">
+        <i class="ph ph-phone-call" style="font-size:18px"></i>
+        Call {{ site.PHONE }}
+      </a>
+      <a class="readon outline" href="/">
+        <i class="ph ph-house" style="font-size:18px"></i>
+        Return Home
+      </a>
+    </div>
+  </div>
+</div>
